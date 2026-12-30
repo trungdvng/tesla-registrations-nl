@@ -6,7 +6,9 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from analysis import last_month_share, quarter_table, times_as_many
+from analysis import (
+    STRONG_PEAK, last_month_share, quarter_table, suggestions, times_as_many,
+)
 
 # The app follows the light or dark setting of the viewer (see .streamlit/config.toml).
 # The gray and the box colors are see-through, so they work on both backgrounds.
@@ -14,7 +16,6 @@ RED = "#e03a3e"
 GRAY = "rgba(128, 134, 142, 0.5)"
 LAST = "Last month of the quarter"
 OTHER = "Other months"
-STRONG_PEAK = 40  # equal months give 33%, so from 40% we call it a clear peak and use red
 
 # The name on the screen, and the value in the data
 ORIGINS = {"New cars": "new", "Used cars from abroad": "imported"}
@@ -29,6 +30,9 @@ STYLE = """
         background: rgba(128, 134, 142, 0.13);}
 .block b {display: block; font-size: 1.7rem; line-height: 1.3;}
 .block.red b {color: #e03a3e;}
+.action {flex: 1 1 16rem; padding: 0.9rem 1.1rem; border-radius: 8px;
+         border: 1px solid rgba(128, 134, 142, 0.35); border-left: 5px solid #e03a3e;}
+.action b {display: block; font-size: 1.1rem; margin-bottom: 0.3rem;}
 .big .block {flex-basis: 13rem;}
 .big .block b {font-size: 2.6rem;}
 .big .block.red, .big .block.red b {background: #d13438; color: white;}
@@ -132,6 +136,19 @@ with origin_side:
     st.markdown("**Share of the last month, new or used**")
     show_blocks(share_blocks(new_or_used))
 
+# What a sales team could do: the text comes from suggestions() in analysis.py
+first_month = selection.loc[selection["month"] % 3 == 1, "registrations"].sum()
+first_month_share = 100 * first_month / selection["registrations"].sum()
+st.subheader("What a sales team could do")
+st.html('<div class="blocks">' + "".join(
+    f'<div class="action"><b>{action}</b>{reason}</div>'
+    for action, reason in suggestions(share, times, first_month_share, by_year)
+) + "</div>")
+st.caption(
+    "These are suggestions based on registrations only. "
+    "Check them with order and delivery data before you act."
+)
+
 # Monthly chart
 st.subheader("Registrations per month")
 chart_data = selection.groupby(["month_start", "month"], as_index=False)["registrations"].sum()
@@ -159,6 +176,11 @@ chart = (
     .properties(height=360)
 )
 st.altair_chart(chart, width="stretch")
+highest = chart_data.loc[chart_data["registrations"].idxmax()]
+st.caption(
+    f"Highest month: {highest['month_start']:%B %Y}, "
+    f"with {highest['registrations']:,} registrations."
+)
 
 # Table per quarter
 st.subheader("Share of the last month, per quarter")
@@ -184,8 +206,7 @@ st.dataframe(
 )
 above = int((quarters["last_month_share"] > 100 / 3).sum())
 st.caption(
-    f"The last month has more than 33% in {above} of {len(quarters)} quarters. When there is a "
-    "peak, compare a quarter with the same quarter last year, not a month with the month before."
+    f"The last month has more than 33% of the registrations in {above} of {len(quarters)} quarters."
 )
 if not quarters["complete"].all():
     st.caption(f"\\* Not complete: the data runs to {last_date_text}.")

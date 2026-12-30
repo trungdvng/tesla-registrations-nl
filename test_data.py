@@ -8,7 +8,7 @@ import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from analysis import quarter_table
+from analysis import quarter_table, suggestions
 
 DUTCH_DATE = "datum_eerste_tenaamstelling_in_nederland_dt"
 
@@ -134,6 +134,19 @@ def test_quarter_table_with_a_small_example():
     assert table["last_month_share"].tolist() == [100, 60]
     assert table["growth"].iloc[1] == pytest.approx(100)
     assert table["complete"].all()
+
+
+def test_suggestions_follow_the_data():
+    peak = suggestions(58, 2.8, 15, {2023: 52, 2026: 67})
+    assert len(peak) == 3
+    assert "2.8×" in peak[0][1] and "15%" in peak[1][1]
+    assert "grew" in peak[2][0] and "52% in 2023 to 67% in 2026" in peak[2][1]
+
+    # A small change between the years is not worth an action
+    assert len(suggestions(58, 2.8, 15, {2023: 57, 2026: 59})) == 2
+
+    no_peak = suggestions(34, 1.0, 36, {2023: 31, 2026: 35})
+    assert len(no_peak) == 1 and "no clear peak" in no_peak[0][1]
 
 
 @pytest.mark.parametrize("model", ["All models", "Model 3", "Roadster"])
