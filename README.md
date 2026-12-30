@@ -1,5 +1,7 @@
 # Tesla registrations in the Netherlands
 
+**[Open the live app](https://tesla-registrations-nl.streamlit.app/)**
+
 **Question:** how strong is the end of quarter peak in Tesla registrations?
 
 **Answer:** strong, and only for new cars. From 2023 to 2026, 58% of new Tesla registrations fell in the last month of a quarter. If all months were equal, this would be 33%.
