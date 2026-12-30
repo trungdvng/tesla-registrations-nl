@@ -1,0 +1,11 @@
+# Raw data contains license plates: never publish it
+*.db
+
+.venv/
+__pycache__/
+.pytest_cache/
+.claude/
+.DS_Store
+
+# Personal notes for my application
+Tesla_App_Brief.md
