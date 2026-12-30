@@ -19,7 +19,7 @@ Used cars from abroad show no peak: 34% in the same years.
 - Compare a quarter with the same quarter last year. The first month of a quarter has only 15% of the registrations, so it looks weak right after a peak.
 - Find out why the peak grew from 52% to 67%. This needs order and delivery dates, which this data does not have.
 
-![Screenshot of the app](images/app.jpg)
+![Screenshot of the app](images/app.png)
 
 This is an unofficial personal project. It is not connected to Tesla.
 
