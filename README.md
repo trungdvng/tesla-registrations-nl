@@ -1,6 +1,6 @@
 # Tesla registrations in the Netherlands
 
-**[Open the live app](https://tesla-registrations-nl.streamlit.app/)**
+**[Open the live app](https://tesla-registrations-nl.streamlit.app/)** | **[See the chart in Tableau Public](https://public.tableau.com/app/profile/trung.dang3340/viz/TeslaendofquarterpeakintheNetherlands/NewTeslasregisteredpermonthinNetherlandsunofficialpersonalproject)**
 
 **Question:** how strong is the end of quarter peak in Tesla registrations?
 
@@ -76,7 +76,7 @@ Without the database, `pytest` skips the tests that need it.
 
 ## How I used Claude Code
 
-I wrote the brief: the question, the data source, the definitions I needed and the rules for the project. I wrote the first SQL checks and most of the model name rules myself. Claude Code wrote the rest of the code, tested it, and suggested the 30 day rule for used cars from abroad and the actions for a sales team.
+I wrote the brief: the question, the data source, the definitions I needed and the rules for the project. I wrote the first SQL checks and most of the model name rules myself. Claude Code wrote the rest of the code, tested it, and suggested the 30 day rule for used cars from abroad and the actions for a sales team. I built the Tableau chart myself, with step by step help from Claude Code.
 
 It also found problems I had missed. The brand has a second spelling in the data (5,208 cars), and the data source sometimes serves two versions at the same time, which could mix up a download.
 
