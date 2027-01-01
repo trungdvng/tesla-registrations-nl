@@ -4,14 +4,14 @@
 
 **Question:** how strong is the end of quarter peak in Tesla registrations?
 
-**Answer:** strong, and only for new cars. From 2023 to 2026, 58% of new Tesla registrations fell in the last month of a quarter. If all months were equal, this would be 33%.
+**Answer:** strong, and only for new cars. From 2023 to 2026, 59% of new Tesla registrations fell in the last month of a quarter. If all months were equal, this would be 33%.
 
 | Year | New cars registered | Share in the last month of a quarter |
 |---|---|---|
-| 2023 | 19,251 | 52% |
+| 2023 | 19,250 | 52% |
 | 2024 | 29,974 | 57% |
 | 2025 | 16,701 | 59% |
-| 2026 (up to 29 December) | 17,376 | 67% |
+| 2026 | 17,710 | 67% |
 
 Used cars from abroad show no peak: 34% in the same years.
 
@@ -38,8 +38,8 @@ This is an unofficial personal project. It is not connected to Tesla.
 - The data can show a peak, but it cannot explain it.
 - The data does not say who sold the car, and a car can be ordered weeks before it is registered.
 - Older years are too low, because exported cars are removed two years after export. The data description does not say what happens to scrapped cars.
-- 527 of 144,523 cars have no Dutch registration date. They are counted, but not shown in the chart.
-- The fourth quarter of 2026 is not complete. The data runs to 29 December 2026.
+- 195 of 144,462 cars have no Dutch registration date. They are counted, but not shown in the chart.
+- The data runs to 31 December 2026.
 
 ## How it works
 
@@ -78,7 +78,7 @@ Without the database, `pytest` skips the tests that need it.
 
 I wrote the brief: the question, the data source, the definitions I needed and the rules for the project. I wrote the first SQL checks and most of the model name rules myself. Claude Code wrote the rest of the code, tested it, and suggested the 30 day rule for used cars from abroad and the actions for a sales team. I built the Tableau chart myself, with step by step help from Claude Code.
 
-It also found problems I had missed. The brand has a second spelling in the data (5,208 cars), and the data source sometimes serves two versions at the same time, which could mix up a download.
+It also found problems I had missed. The brand has a second spelling in the data (5,206 cars), and the data source sometimes serves two versions at the same time, which could mix up a download.
 
 ## Source
 
